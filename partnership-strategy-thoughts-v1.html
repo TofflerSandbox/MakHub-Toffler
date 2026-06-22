@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toffler Associates × MAKHub — Partnership Strategy 2026 v2</title>
+<style>
+  :root {
+    --navy: #0E1E3D;
+    --gold: #C89B3C;
+    --gold-light: #F0D080;
+    --slate: #3A4A6A;
+    --muted: #6B7A99;
+    --surface: #F7F8FC;
+    --white: #FFFFFF;
+    --border: rgba(14,30,61,0.12);
+    --green: #1D6B4A;
+    --green-light: #E6F5EE;
+    --amber-light: #FFF8E6;
+    --red-light: #FFF0EE;
+    --blue-light: #EBF3FC;
+    --font: 'Georgia', 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--white); color: var(--navy); line-height: 1.7; }
+
+  /* ── COVER ── */
+  .cover { background: var(--navy); color: var(--white); padding: 56px 64px 48px; position: relative; overflow: hidden; }
+  .cover::after { content: ''; position: absolute; top: 0; right: 0; width: 320px; height: 100%; background: linear-gradient(135deg, transparent 60%, rgba(200,155,60,0.08) 100%); pointer-events: none; }
+  .cover-eyebrow { font-family: var(--sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .cover-title { font-size: 34px; font-weight: 400; line-height: 1.25; margin-bottom: 8px; max-width: 560px; }
+  .cover-sub { font-size: 15px; color: rgba(255,255,255,0.55); font-family: var(--sans); margin-bottom: 40px; }
+  .cover-divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 32px; }
+  .cover-meta { display: flex; gap: 48px; }
+  .cover-meta-item label { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+  .cover-meta-item span { font-family: var(--sans); font-size: 13px; color: rgba(255,255,255,0.85); }
+  .cover-badge-row { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .badge { font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; background: rgba(200,155,60,0.18); color: var(--gold-light); border: 0.5px solid rgba(200,155,60,0.35); }
+
+  /* ── ALERT BANNER ── */
+  .alert-banner { background: #3D1A1A; border-top: 3px solid #C0392B; padding: 20px 64px; display: flex; align-items: flex-start; gap: 16px; }
+  .alert-banner .alert-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+  .alert-banner .alert-body { font-family: var(--sans); font-size: 13px; line-height: 1.6; color: #F5D0CC; }
+  .alert-banner .alert-body strong { color: #FFA9A9; }
+  .alert-banner .alert-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E87070; font-weight: 600; margin-bottom: 6px; }
+
+  /* ── PAGE LAYOUT ── */
+  .page { max-width: 820px; margin: 0 auto; padding: 0 48px; }
+  .section { padding: 48px 0 0; }
+  .section-eyebrow { font-family: var(--sans); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .section-title { font-size: 24px; font-weight: 400; line-height: 1.3; color: var(--navy); margin-bottom: 6px; }
+  .section-rule { width: 100%; height: 0.5px; background: var(--border); margin: 16px 0 24px; }
+  .section-lead { font-size: 16px; line-height: 1.75; color: #1a2545; margin-bottom: 24px; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-left: 3px solid var(--gold); background: var(--amber-light); border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 24px; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: #3a2a00; }
+  .callout strong { color: #7A5000; }
+  .green-callout { border-left: 3px solid var(--green); background: var(--green-light); border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 24px; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: #0a3520; }
+  .blue-callout { border-left: 3px solid #185FA5; background: var(--blue-light); border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 24px; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: #0a1f40; }
+  .blue-callout strong { color: #185FA5; }
+  .red-callout { border-left: 3px solid #A32D2D; background: var(--red-light); border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 20px; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: #3a0a0a; }
+  .red-callout strong { color: #A32D2D; }
+
+  /* ── PROFILE CARDS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .profile-card { border: 0.5px solid var(--border); border-radius: 10px; padding: 24px; background: var(--surface); }
+  .profile-card h3 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.05em; color: var(--navy); margin-bottom: 6px; }
+  .profile-card .cage { font-family: var(--sans); font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+  .profile-card p { font-family: var(--sans); font-size: 13px; line-height: 1.65; color: #2a3555; margin-bottom: 12px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag { font-family: var(--sans); font-size: 10px; padding: 3px 9px; border-radius: 3px; background: rgba(14,30,61,0.07); color: var(--slate); letter-spacing: 0.04em; }
+  .tag.gold { background: var(--amber-light); color: #7A5000; }
+  .tag.green { background: var(--green-light); color: var(--green); }
+  .tag.red { background: var(--red-light); color: #7A1A1A; }
+
+  /* ── TABLES ── */
+  .data-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-family: var(--sans); font-size: 13px; }
+  .data-table thead th { padding: 10px 16px; text-align: left; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-bottom: 0.5px solid var(--border); font-weight: 500; }
+  .data-table tbody td { padding: 12px 16px; border-bottom: 0.5px solid var(--border); vertical-align: top; color: #1a2545; line-height: 1.55; }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table .dim { color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+  .data-table .ta { color: #0C447C; }
+  .data-table .mh { color: #0F6E56; }
+
+  /* ── STRATEGIC PILLARS ── */
+  .pillar { border: 0.5px solid var(--border); border-radius: 10px; padding: 24px 28px; margin-bottom: 16px; background: var(--white); position: relative; }
+  .pillar::before { content: attr(data-num); position: absolute; top: 20px; left: -1px; font-family: var(--sans); font-size: 11px; font-weight: 600; color: var(--white); background: var(--navy); padding: 3px 9px 3px 10px; border-radius: 0 3px 3px 0; letter-spacing: 0.04em; }
+  .pillar-title { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; padding-left: 32px; }
+  .pillar-sub { font-family: var(--sans); font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding-left: 32px; margin-bottom: 12px; }
+  .pillar p { font-family: var(--sans); font-size: 13px; line-height: 1.65; color: #2a3555; margin-bottom: 10px; }
+  .pillar-bullets { list-style: none; padding: 0; margin: 0; }
+  .pillar-bullets li { font-family: var(--sans); font-size: 13px; color: #2a3555; line-height: 1.6; padding: 4px 0 4px 18px; position: relative; }
+  .pillar-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* ── OFFER CARDS ── */
+  .offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .offer-card { border: 0.5px solid var(--border); border-radius: 10px; padding: 20px 22px; background: var(--white); }
+  .offer-card .offer-label { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; color: var(--gold); }
+  .offer-card h4 { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .offer-card .offer-row { font-family: var(--sans); font-size: 12px; line-height: 1.6; color: #2a3555; margin-bottom: 4px; display: flex; gap: 8px; }
+  .offer-card .offer-row .lbl { color: var(--muted); min-width: 72px; flex-shrink: 0; font-weight: 500; }
+  .offer-card .metrics { font-family: var(--sans); font-size: 11px; color: var(--muted); border-top: 0.5px solid var(--border); padding-top: 8px; margin-top: 10px; line-height: 1.55; }
+
+  /* ── OPP PIPELINE ── */
+  .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .opp-card { border: 0.5px solid var(--border); border-radius: 10px; padding: 20px 22px; background: var(--white); }
+  .opp-card .opp-label { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .opp-card .opp-label.near { color: var(--green); }
+  .opp-card .opp-label.mid { color: #185FA5; }
+  .opp-card .opp-label.long { color: #7A3A2A; }
+  .opp-card h4 { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .opp-card p { font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: #2a3555; margin-bottom: 8px; }
+  .opp-card .vehicle { font-family: var(--sans); font-size: 11px; color: var(--muted); border-top: 0.5px solid var(--border); padding-top: 8px; margin-top: 4px; }
+
+  /* ── PURSUIT STRIP ── */
+  .pursuit-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .pursuit-block { background: var(--surface); border: 0.5px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .pursuit-block h5 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .pursuit-block p { font-family: var(--sans); font-size: 12px; line-height: 1.6; color: #2a3555; }
+
+  /* ── WIN THEMES ── */
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+  .theme-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .theme-card .theme-num { font-family: var(--sans); font-size: 22px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+  .theme-card h4 { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .theme-card p { font-family: var(--sans); font-size: 12px; line-height: 1.6; color: #2a3555; }
+
+  /* ── RISK REGISTER ── */
+  .risk-row { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-bottom: 0.5px solid var(--border); font-family: var(--sans); font-size: 13px; }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  .risk-icon.hi { background: var(--red-light); }
+  .risk-icon.med { background: var(--amber-light); }
+  .risk-icon.lo { background: var(--green-light); }
+  .risk-label { font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .risk-reg { font-family: var(--sans); font-size: 11px; color: #185FA5; margin-bottom: 4px; font-style: italic; }
+  .risk-mit { color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+  /* ── FOOTER ── */
+  .doc-footer { background: var(--navy); color: rgba(255,255,255,0.5); font-family: var(--sans); font-size: 11px; padding: 24px 64px; margin-top: 64px; display: flex; justify-content: space-between; align-items: center; }
+
+  .section-note { font-family: var(--sans); font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Privileged and Confidential — Business Development</div>
+  <div class="cover-title">Toffler Associates × MAKHub Solutions<br>Partnership Strategy</div>
+  <div class="cover-sub">SDVOSB-Led VA Modernization · Strategy-to-Implementation · Version 2.0</div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <label>Prepared by</label>
+      <span>Senior Managing Director, Business Development</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Date</label>
+      <span>June 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Status</label>
+      <span>Revised Draft — For Internal Review</span>
+    </div>
+  </div>
+  <div class="cover-badge-row">
+    <span class="badge">SDVOSB Prime Pathway</span>
+    <span class="badge">VA-Focused</span>
+    <span class="badge">GSA MAS · T4NG2 · IHT 2.0</span>
+    <span class="badge">Regulatory Framework Included</span>
+  </div>
+</div>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner">
+  <div class="alert-icon">⚠</div>
+  <div class="alert-body">
+    <div class="alert-title">Immediate Action Required Before Any Customer-Facing Use</div>
+    GSA eLibrary currently shows MAKHub's MAS contract (47QTCA26D002F) with SINs <strong>518210C, 54151S, and OLM</strong> — not a separately listed "Contact Center Automation" SIN. If MAKHub's capability statement or any co-authored material claims an additional SIN that is not yet on contract, this must be corrected before the first CO or small-business specialist pulls the eLibrary record. Verify UEI, CAGE, SAM/VETCERT status, labor categories, and price list language against public records and reconcile any discrepancies before the next customer engagement.
+  </div>
+</div>
+
+<div class="page">
+
+<!-- EXECUTIVE RECOMMENDATION -->
+<div class="section">
+  <div class="section-eyebrow">Executive Recommendation</div>
+  <div class="section-title">The Partnership Thesis</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">
+    Treat MAKHub as Toffler's <em>SDVOSB-led VA modernization channel</em> — not as a subcontractor of convenience. The partnership should be built around a clean market split: MAKHub primes VA SDVOSB, VA IT, cloud, CRM, AI, and contact-center work. Toffler brings the executive strategy, operating model, change management, governance, and transformation layer that makes the technical work fundable, defensible, and scalable. For Toffler-originated non-VA or non-SDVOSB work, Toffler primes and uses MAKHub as the digital-engineering partner.
+  </p>
+  <div class="callout">
+    <strong>Market message:</strong> "SDVOSB-led, Toffler-strengthened modernization for VA — strategy-to-implementation across AI, cloud, CRM, data integration, and Veteran experience."
+  </div>
+  <p class="section-lead">
+    The timing is deliberate. VA is entering a period of significant IT investment — AI, automation, cloud consolidation, and contact center modernization are all budget priorities for FY26–27. MAKHub has positioned itself inside that spending with two years of delivered work under VAEC/COMS, VBA COE, and ITSI. Toffler brings the access, the strategic framing, and the enterprise relationships to help MAKHub move from sub to prime — and to win work that neither firm could pursue alone.
+  </p>
+</div>
+
+<!-- PARTNER PROFILES -->
+<div class="section">
+  <div class="section-eyebrow">Partner Profiles</div>
+  <div class="section-title">Who Each Firm Is</div>
+  <div class="section-rule"></div>
+  <div class="two-col">
+    <div class="profile-card">
+      <h3>Toffler Associates</h3>
+      <div class="cage">CAGE: 38YM3 · UEI: KFKXALLENJW5 · WOSB · Arlington, VA<br>Primary NAICS: 541611 · Vehicles: GSA MAS, OASIS+, Navy SeaPort-NxG, DOD IAC MAC, OUSD RETS, NGA MACRO, DARPA TASS, NOAA ProTech 2.0</div>
+      <p>Founded by futurists Alvin and Heidi Toffler in 1996. A futures-focused strategic advisory firm — scenario planning, workforce transformation, technology readiness, resilience strategy, and wargaming for senior federal and commercial clients. Toffler is not an IT integrator. Its value is upstream: framing the strategic problem, building the C-suite business case, and designing the human-change dimension of transformation programs.</p>
+      <p>What Toffler gives MAKHub: executive problem framing, transformation roadmap, stakeholder management, measurable-outcome language, implementation governance, capture discipline, and the access to senior VA leadership that program-office-level relationships alone cannot reach.</p>
+      <div class="tag-row">
+        <span class="tag">Futures & Foresight</span>
+        <span class="tag">Scenario Planning</span>
+        <span class="tag">Org Transformation</span>
+        <span class="tag">Workforce Strategy</span>
+        <span class="tag">Tech Readiness</span>
+        <span class="tag">Wargaming</span>
+        <span class="tag gold">WOSB</span>
+      </div>
+    </div>
+    <div class="profile-card">
+      <h3>MAKHub Solutions Inc.</h3>
+      <div class="cage">CAGE: 9AT34 · DUNS: 118652751 · SDVOSB/VOSB · Florida Corp · DC/NOVA, Pittsburgh, Dallas<br>GSA MAS: 47QTCA26D002F · SINs on contract: 518210C, 54151S, OLM</div>
+      <p>An AI-enabled SaaS, cloud, and integration engineering firm with two years of active delivery inside the VA ecosystem. MAKHub has moved from sub-subcontractor to GSA MAS prime in 24 months, building quals across MS Dynamics, Azure, Salesforce/MuleSoft, contact center automation, and DevSecOps through the Avilamb partnership.</p>
+      <p>What MAKHub gives Toffler: recent VA technical delivery quals in exactly the modernization lanes VA is buying, an SDVOSB prime path at VA, and the engineering execution credibility to make Toffler's strategy proposals fundable and deliverable.</p>
+      <div class="tag-row">
+        <span class="tag green">SDVOSB / VOSB</span>
+        <span class="tag green">VA Delivered</span>
+        <span class="tag">MS Dynamics · Azure</span>
+        <span class="tag">Salesforce · MuleSoft</span>
+        <span class="tag">Contact Center AI</span>
+        <span class="tag">DevSecOps</span>
+        <span class="tag red">SIN Audit Required</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLEMENTARITY -->
+<div class="section">
+  <div class="section-eyebrow">Complementarity Analysis</div>
+  <div class="section-title">Where the Firms Complete Each Other</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">This is not a teaming arrangement where one firm dominates and the other fills a set-aside checkbox. The complementarity is structural. Each firm covers dimensions the other cannot, and the combination covers the full advisory-to-delivery arc that VA procurement officers increasingly demand in a single team.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Dimension</th><th>Toffler Associates</th><th>MAKHub Solutions</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dim">Default prime role</td>
+        <td class="ta">Toffler primes non-VA, non-SDVOSB strategy work</td>
+        <td class="mh">MAKHub primes VA SDVOSB, VA IT, cloud, CRM, AI, contact-center</td>
+      </tr>
+      <tr>
+        <td class="dim">Set-aside value</td>
+        <td class="ta">WOSB — expands set-aside eligibility on jointly-pursued work not set aside for SDVOSB</td>
+        <td class="mh">SDVOSB/VOSB — unlocks VA sole-source authority up to $5M (VAAR 819.7008); set-aside preference across VA</td>
+      </tr>
+      <tr>
+        <td class="dim">VA relationships</td>
+        <td class="ta">Senior leadership advisory level — SES, C-suite, enterprise strategy</td>
+        <td class="mh">Program office level — OSDBU, ITSI/DTC, COMS/VAEC, VBA COE, TAP (emerging)</td>
+      </tr>
+      <tr>
+        <td class="dim">Contract vehicles</td>
+        <td class="ta">GSA MAS, OASIS+, Navy SeaPort-NxG, DOD IAC MAC, OUSD RETS, NGA MACRO, DARPA TASS, NOAA ProTech 2.0</td>
+        <td class="mh">GSA MAS (47QTCA26D002F), VA IHT 2.0, T4NG/T4NG2 (access via Avilamb), NASA SWEP V (access), GSA STARS III (access), GSA OASIS+ (access)</td>
+      </tr>
+      <tr>
+        <td class="dim">Technical depth</td>
+        <td class="ta">Technology readiness assessment, AI strategy, workforce-technology integration planning, FinOps governance</td>
+        <td class="mh">Full-stack delivery: Azure/AWS, Salesforce, MuleSoft, Dynamics, CCaaS, MLOps, DevSecOps, data integration</td>
+      </tr>
+      <tr>
+        <td class="dim">Past performance</td>
+        <td class="ta">Federal strategy and foresight across DoD, IC, NOAA, and civilian agencies — management and advisory track record</td>
+        <td class="mh">Live VA delivery: ITSI (MS Dynamics/Azure under CVSP/OSDBU, 2024–2025), COMS (Azure/AWS cloud under VAEC via Avilamb), VBA COE (Salesforce/MuleSoft integration via Avilamb)</td>
+      </tr>
+      <tr>
+        <td class="dim">Critical gap for each</td>
+        <td class="ta">Lacks IT delivery past performance and SDVOSB prime path needed for VA IT task orders</td>
+        <td class="mh">Lacks prime-contractor narrative: executive framing, governance, business case language, and capture discipline needed to compete above program-office level</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TEAMING AND CONTRACT STRATEGY -->
+<div class="section">
+  <div class="section-eyebrow">Teaming & Contract Strategy</div>
+  <div class="section-title">How to Structure the Relationship — With Regulatory Grounding</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">Get this structure right before the first customer meeting. The workshare rules and set-aside compliance requirements are real constraints, not formalities, and a CO or small-business specialist will enforce them. The default model is a reciprocal prime/sub teaming agreement — not a JV — at least for the first 18 months.</p>
+
+  <div class="blue-callout">
+    <strong>Do not rush into a joint venture.</strong> A JV is worth considering when a specific large opportunity requires combined past performance and the evaluation would materially benefit from shared control. SBA allows a mentor and protégé to JV for set-aside contracts for which the protégé qualifies — including SDVOSB and WOSB set-asides. But the JV agreement, managing-venturer rules, workshare, and performance-of-work obligations must be executed correctly under 13 CFR 125.8. The governance burden is real. Start with a teaming agreement and build toward JV only when a specific pipeline opportunity justifies it.
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Opportunity Type</th><th>Recommended Lead</th><th>Structure</th><th>Why</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>VA SDVOSB sole-source or set-aside pilot</td>
+        <td class="mh">MAKHub prime</td>
+        <td>MAKHub prime / Toffler sub</td>
+        <td>Preserves SDVOSB eligibility; lets MAKHub build prime CPARS. Toffler stays in advisory, governance, and transformation roles.</td>
+      </tr>
+      <tr>
+        <td>VA IT/cloud/contact-center MAS opportunity</td>
+        <td class="mh">MAKHub (unless strategy scope dominates)</td>
+        <td>MAKHub prime/sub, or MAS CTA where eligible — see note below</td>
+        <td>MAKHub holds the relevant IT MAS SINs. Toffler adds transformation scope as sub.</td>
+      </tr>
+      <tr>
+        <td>Toffler-originated DoD/civilian strategy work</td>
+        <td class="ta">Toffler prime</td>
+        <td>Toffler prime / MAKHub sub</td>
+        <td>Toffler's vehicles and relationships lead. MAKHub adds technical implementation scope.</td>
+      </tr>
+      <tr>
+        <td>Large multi-domain MAS order, unrestricted</td>
+        <td>Best-positioned firm</td>
+        <td>MAS Contractor Team Arrangement (CTA)</td>
+        <td>GSA allows MAS contractors to combine capabilities through CTAs for larger requirements.</td>
+      </tr>
+      <tr>
+        <td>Large set-aside requiring combined past performance</td>
+        <td>Case-by-case</td>
+        <td>JV or SBA Mentor-Protégé JV</td>
+        <td>Use only when the opportunity pipeline and evaluation criteria justify the governance burden.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="red-callout">
+    <strong>MAS CTA caution (GSA policy):</strong> For a small-business set-aside order placed through MAS, GSA requires that the CTA lead and all CTA members meet the specified socioeconomic status and limitations on subcontracting. For an SDVOSB set-aside, Toffler — as a WOSB, not an SDVOSB — belongs as a subcontractor, not a CTA member, unless it independently satisfies the required status. Confirm with the CO before structuring any SDVOSB-set-aside pursuit as a CTA.
+  </div>
+
+  <div class="red-callout">
+    <strong>Workshare floor — 13 CFR 125.6:</strong> On service contracts, the small business prime cannot pay more than 50% of the amount paid by the government to firms that are not "similarly situated." Under a VA SDVOSB award, only VIP-listed SDVOSBs are similarly situated (VAAR 819.7004). That means Toffler — as a non-SDVOSB — counts against the 50% floor. MAKHub must own program management, key technical roles, solution architecture, and meaningful delivery. Toffler should target an advisory workshare of 15–35% depending on scope. Toffler should not look like the real prime on any SDVOSB-set-aside action.
+  </div>
+
+  <div class="red-callout">
+    <strong>VA SDVOSB sole-source authority — VAAR 819.7008:</strong> A contracting officer may award to a verified SDVOSB using other-than-competitive procedures when the award price, including options, does not exceed $5 million — and when responsibility, synopsis/justification, best value, and fair-and-reasonable pricing requirements are met. This does not mean automatic awards. It means a legitimate pilot-and-scale wedge when the concept is tightly scoped and the customer has a defined problem. Every proposed sole-source action must have a clear justification narrative.
+  </div>
+</div>
+
+<!-- STRATEGIC PILLARS -->
+<div class="section">
+  <div class="section-eyebrow">Partnership Strategy</div>
+  <div class="section-title">Five Priority Market Plays</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">Build the partnership around a small catalog of repeatable offers rather than chasing every VA opportunity. The five plays below are sequenced by readiness: start with TAP and DTC, shape the contact center opportunity in parallel, and use those wins to pursue cloud and integration expansion.</p>
+
+  <div class="pillar" data-num="01">
+    <div class="pillar-sub">Immediate · Highest Priority</div>
+    <div class="pillar-title">TAP Modernization — AI-Enabled Veteran Transition Navigation</div>
+    <p>This is the first joint concept. MAKHub and Avilamb have a live entry point with TAP Assistant Director Christina Zais. TAP is a mission-relevant use case where Toffler's strategy and human-centered service design matter as much as the technology. About 200,000 service members transition annually — the VA portion involves a one-day in-person course on benefits, and TAP is a cooperative interagency effort involving DOL, DoD, Education, DHS, VA, SBA, and OPM. That interagency complexity is exactly where Toffler adds value.</p>
+    <ul class="pillar-bullets">
+      <li><strong>Joint offer name:</strong> "TAP Pathfinder — AI-enabled personalized transition navigation with human-in-the-loop support."</li>
+      <li><strong>MAKHub leads technical build:</strong> AI assistant, workflow automation, CRM integration (Azure/Dynamics or Salesforce), knowledge base, reporting, and data/API integration. Personalized transition checklist, benefits-navigation assistant, counselor dashboard, warm-handoff workflow, and completion analytics.</li>
+      <li><strong>Toffler leads service model:</strong> journey mapping, stakeholder alignment across VA, DOL, DoD and OPM, operating model, governance, outcome metrics, advisor adoption, and change management.</li>
+      <li><strong>Critical framing constraint:</strong> Do not pitch automated benefits decisioning. The offer is better information, better handoffs, better counselor productivity, and better follow-up. Outcome metrics: reduced unanswered inquiries, improved course follow-up, higher counselor productivity, better transition-task completion rates.</li>
+      <li><strong>Acquisition path:</strong> MAKHub prime, Toffler sub, bounded pilot under VA SDVOSB sole-source ceiling where appropriate, then scale through MAS, IHT 2.0, or competed task order.</li>
+      <li><strong>Toffler's role in the room:</strong> Do not let Toffler enter as "new consultants looking for work." Toffler should attend with a specific point of view and a pilot design already in hand. The goal of the first Zais meeting is to validate one fundable pilot — not to brief capabilities.</li>
+    </ul>
+  </div>
+
+  <div class="pillar" data-num="02">
+    <div class="pillar-sub">Near-Term · High Priority</div>
+    <div class="pillar-title">DTC Sustainment-to-Modernization Accelerator</div>
+    <p>This is the "land and expand" play because MAKHub has existing delivery history. The key is to convert the story from "we supported sustainment" to "we can reduce the sustainment burden through automation, AI, cloud, and integration patterns." ITSI transitioned to sustainment under VA DTC in August 2025 — the next modernization phase sits directly on top of the Dynamics/Azure base MAKHub delivered.</p>
+    <ul class="pillar-bullets">
+      <li><strong>MAKHub leads delivery:</strong> Dynamics, Azure app support, VA integrations, release automation, DevSecOps — extending directly from ITSI work.</li>
+      <li><strong>Toffler leads the "why and what to modernize next":</strong> product roadmap, stakeholder alignment, governance, benefits realization framework, value tracking.</li>
+      <li><strong>First offer scope:</strong> a small modernization assessment plus a working backlog of automations — ticket triage, integration monitoring, release governance, documentation automation, test automation, and user-support analytics.</li>
+      <li><strong>Prime structure:</strong> MAKHub prime, Toffler sub. This is the vehicle to build MAKHub's first CPARS as prime on a VA action. Scope carefully so MAKHub clearly leads and the workshare math is clean.</li>
+      <li><strong>Sole-source path:</strong> MAKHub's incumbent knowledge, delivered Dynamics/Azure architecture, and VA integration experience provide a strong SDVOSB sole-source justification narrative for a modernization assessment. Keep initial scope under $5M including options.</li>
+    </ul>
+  </div>
+
+  <div class="pillar" data-num="03">
+    <div class="pillar-sub">Mid-Term · Highest Strategic Value</div>
+    <div class="pillar-title">VA Contact Center Consolidation — Operating Model + Automation Factory</div>
+    <p>This is the largest strategic play but it is longer-cycle and more crowded. VA's CCC RFI described more than 60 contact centers across VHA and VBA, with a goal of unified technology, reduced cost, and improved service delivery through a cloud-native contact center ecosystem. VA referenced Genesys Cloud CX, Salesforce and Microsoft Dynamics, API integration, FedRAMP-authorized SaaS, and migration strategy. A subsequent public notice stated that VA expects the solicitation to be issued through GSA MAS. Shape this opportunity now — do not wait for the solicitation.</p>
+    <ul class="pillar-bullets">
+      <li><strong>Two-layer offer architecture:</strong> (1) Transformation layer — Toffler-led current-state assessment, future operating model, governance, journey redesign, staffing/training model, KPI framework, migration roadmap. (2) Execution layer — MAKHub-led CRM/CCaaS integration, AI-enabled routing, virtual-agent design, analytics, API integration, DevSecOps, and cloud support.</li>
+      <li><strong>Platform honesty:</strong> MAKHub should be clear that its role is CRM, integration, automation, analytics, and cloud — not pretending to own the full Genesys platform stack. If Genesys-certified delivery is required, identify a Genesys partner and add them to the team. Sophisticated VA buyers will respect the honesty; claiming capabilities you can't prove will sink the proposal.</li>
+      <li><strong>Acquisition path:</strong> GSA MAS (Contact Center SIN — confirm it is on contract before any submission), T4NG2 via Avilamb access, OASIS+. Watch for whether the solicitation carries a socioeconomic set-aside.</li>
+      <li><strong>Pre-positioning now:</strong> register for industry days, submit joint RFI responses, and publish a concept paper ("VA Contact Center of the Future: AI, unified CRM, and human-centered Veteran experience") under both firms' names to establish the team on the CCC program record.</li>
+      <li><strong>Outcome metrics for the pitch:</strong> FCR, AHT, speed to answer, self-service containment, agent productivity, data quality, SLA adherence.</li>
+    </ul>
+  </div>
+
+  <div class="pillar" data-num="04">
+    <div class="pillar-sub">Mid-Term · Medium Priority</div>
+    <div class="pillar-title">VAEC Cloud Value Realization — FinOps and AIOps Governance</div>
+    <p>MAKHub's COMS/VAEC subcontract work with Avilamb is a strong proof point, but the cloud market is crowded. Do not sell "cloud migration" generically. The differentiated joint angle is cloud modernization governance, cost optimization, AIOps, and application portfolio modernization. VA's VAEC market research asked specifically about CSP strategy, cost optimization, AI integration, innovation enablement, savings plans, and professional services.</p>
+    <ul class="pillar-bullets">
+      <li><strong>MAKHub handles:</strong> cloud engineering, DevSecOps, Azure/AWS, automation, AIOps, and day-two operations support.</li>
+      <li><strong>Toffler handles:</strong> application portfolio prioritization, FinOps operating model, decision governance, executive roadmap, cost-benefit analysis, and organizational change.</li>
+      <li><strong>Win angle vs. competition:</strong> "We can migrate workloads" is a commodity statement. "We help VA OIT prioritize which workloads to move, build the governance to control cloud spend, and implement the automation to reduce the operational burden" is a differentiated one. Lead with the governance and cost-optimization story, not the migration task order.</li>
+    </ul>
+  </div>
+
+  <div class="pillar" data-num="05">
+    <div class="pillar-sub">Mid-Term · Repeatable Foundation</div>
+    <div class="pillar-title">VBA Benefits Integration Factory — Salesforce, MuleSoft, API Governance</div>
+    <p>MAKHub's VBA COE experience through Avilamb should be packaged as a repeatable integration factory: Salesforce, MuleSoft, Dynamics, API governance, workflow automation, data quality, and CRM adoption. This play underpins TAP, CCC, and VAEC because all three require clean CRM, workflow, content, and integration patterns. It is also the most direct path to an expansion of the existing VBA COE relationship.</p>
+    <ul class="pillar-bullets">
+      <li><strong>MAKHub leads technical delivery:</strong> Salesforce, MuleSoft, Dynamics, API lifecycle, data integration, HL7/FHIR interoperability where VBA health data is in scope.</li>
+      <li><strong>Toffler leads:</strong> business process redesign, change management, governance, business architecture, and adoption framing for VBA product owners and business transformation leaders.</li>
+      <li><strong>Expansion concept:</strong> package the existing VBA COE Salesforce/MuleSoft integration work as a "Benefits Integration Platform" capability — a reusable integration layer connecting VBA data sources, reducing manual handoffs, and enabling real-time case status. The FY27 VA AI and automation investments create a budget line for exactly this kind of foundational integration work.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- JOINT OFFER CATALOG -->
+<div class="section">
+  <div class="section-eyebrow">Offer Catalog</div>
+  <div class="section-title">Five Repeatable Offers</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">Build these as repeatable, named offers with consistent proposal language, architecture patterns, and pricing approaches. Each should have a two-page concept paper version ready for customer-facing use within 30 days.</p>
+
+  <div class="offer-grid">
+    <div class="offer-card">
+      <div class="offer-label">Offer A</div>
+      <h4>TAP Pathfinder</h4>
+      <div class="offer-row"><span class="lbl">Buyer</span><span>VA TAP / OTED / VBA stakeholders</span></div>
+      <div class="offer-row"><span class="lbl">Prime</span><span>MAKHub</span></div>
+      <div class="offer-row"><span class="lbl">TA role</span><span>Service strategy, journey mapping, operating model, governance, adoption</span></div>
+      <div class="offer-row"><span class="lbl">MAKHub role</span><span>AI assistant, CRM/workflow, Azure/Dynamics/Salesforce integration, analytics</span></div>
+      <div class="offer-row"><span class="lbl">Pilot scope</span><span>90–120 days, human-in-the-loop, no automated benefits decisions</span></div>
+      <div class="metrics">Metrics: unanswered inquiry rate, course follow-up %, counselor productivity, transition-task completion</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-label">Offer B</div>
+      <h4>DTC Sustainment-to-Modernization Accelerator</h4>
+      <div class="offer-row"><span class="lbl">Buyer</span><span>VA DTC / OSDBU / OIT product owners</span></div>
+      <div class="offer-row"><span class="lbl">Prime</span><span>MAKHub</span></div>
+      <div class="offer-row"><span class="lbl">TA role</span><span>Modernization roadmap, product governance, benefits realization, stakeholder alignment</span></div>
+      <div class="offer-row"><span class="lbl">MAKHub role</span><span>Dynamics, Azure app support, integrations, release automation, DevSecOps</span></div>
+      <div class="offer-row"><span class="lbl">Vehicle</span><span>SDVOSB sole-source (≤$5M) · VA IHT 2.0</span></div>
+      <div class="metrics">Metrics: sustainment backlog reduction, incident recurrence rate, release velocity, regression test automation, user satisfaction</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-label">Offer C</div>
+      <h4>Contact Center Consolidation Operating Model + Automation Factory</h4>
+      <div class="offer-row"><span class="lbl">Buyer</span><span>VA OIT, VEO, VBA, VHA, TAC, National Contact Operations</span></div>
+      <div class="offer-row"><span class="lbl">Prime</span><span>MAKHub (IT-led); case-by-case on vehicle type</span></div>
+      <div class="offer-row"><span class="lbl">TA role</span><span>Enterprise operating model, stakeholder alignment, migration roadmap, KPI framework, workforce/change</span></div>
+      <div class="offer-row"><span class="lbl">MAKHub role</span><span>CRM, APIs, CCaaS integration support, AI routing, virtual agents, analytics, DevSecOps</span></div>
+      <div class="offer-row"><span class="lbl">Vehicle</span><span>GSA MAS (confirm SIN) · T4NG2 · OASIS+</span></div>
+      <div class="metrics">Metrics: FCR, AHT, speed to answer, self-service containment, agent productivity, SLA adherence</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-label">Offer D</div>
+      <h4>VAEC Cloud Value Realization Sprint</h4>
+      <div class="offer-row"><span class="lbl">Buyer</span><span>VA OIT / VAEC / TAC</span></div>
+      <div class="offer-row"><span class="lbl">Prime</span><span>MAKHub or Toffler depending on vehicle and scope</span></div>
+      <div class="offer-row"><span class="lbl">TA role</span><span>App portfolio prioritization, FinOps operating model, executive roadmap, governance</span></div>
+      <div class="offer-row"><span class="lbl">MAKHub role</span><span>Cloud engineering, automation, AIOps, DevSecOps, AWS/Azure support</span></div>
+      <div class="offer-row"><span class="lbl">Vehicle</span><span>COMS follow-on · GSA MAS (51812C) · OASIS+</span></div>
+      <div class="metrics">Metrics: cost avoidance, migration velocity, reliability, security-control compliance, cloud service catalog adoption</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-label">Offer E</div>
+      <h4>Benefits Integration Factory</h4>
+      <div class="offer-row"><span class="lbl">Buyer</span><span>VBA product and platform owners</span></div>
+      <div class="offer-row"><span class="lbl">Prime</span><span>MAKHub</span></div>
+      <div class="offer-row"><span class="lbl">TA role</span><span>Process redesign, change management, governance, business architecture</span></div>
+      <div class="offer-row"><span class="lbl">MAKHub role</span><span>Salesforce, MuleSoft, Dynamics, API lifecycle, data integration, HL7/FHIR</span></div>
+      <div class="offer-row"><span class="lbl">Vehicle</span><span>T4NG2 (via Avilamb) · SDVOSB set-aside · GSA MAS</span></div>
+      <div class="metrics">Metrics: manual handoff reduction, case processing speed, data consistency, user adoption rates</div>
+    </div>
+  </div>
+</div>
+
+<!-- AVILAMB STRATEGY -->
+<div class="section">
+  <div class="section-eyebrow">Avilamb Strategy</div>
+  <div class="section-title">How to Position Avilamb Without Sidelining Them</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">Do not sideline Avilamb. MAKHub's strongest VA quals were built with Avilamb, and displacing them would damage the customer relationships and past-performance associations that make MAKHub's SDVOSB prime path credible in the first place. Toffler should enter this ecosystem as an additive partner, not a replacement for an existing one.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Opportunity Area</th><th>Avilamb Role</th><th>Rationale</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>VAEC / COMS and VBA COE</td>
+        <td>Include Avilamb when its incumbent knowledge, technical staff, or customer references are essential to the win</td>
+        <td>Avilamb's incumbent position on these vehicles is a fact; trying to cut them out creates risk of losing the incumbent advantage entirely</td>
+      </tr>
+      <tr>
+        <td>TAP and new AI/automation concepts</td>
+        <td>Lead with MAKHub/Toffler; bring Avilamb in as needed for technical substantiation or delivery capacity</td>
+        <td>TAP appears to be a joint MAKHub/Avilamb initiative — Toffler adds the strategic advisory layer above both, not between them</td>
+      </tr>
+      <tr>
+        <td>Proposals across all opportunities</td>
+        <td>Define Avilamb's role early in each pursuit to prevent account confusion, channel conflict, and past-performance ambiguity</td>
+        <td>Multiple teaming relationships on the same customer without clear lanes creates confusion at the CO and SBS level</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="green-callout">
+    <strong>Customer-facing posture:</strong> MAKHub is the SDVOSB prime and technical delivery lead. Toffler is the transformation strategy and governance partner. Avilamb is a proven technical ally where its incumbent knowledge and delivery capacity directly strengthen the pursuit. This is a three-firm ecosystem, not a linear chain.
+  </div>
+
+  <p style="font-family: var(--sans); font-size: 13px; color: #2a3555; line-height: 1.65; margin-bottom: 24px;">One important administrative step: where possible, get written past-performance substantiation from Avilamb. MAKHub's subcontract work should be described precisely in any proposal or capability statement — role, dates, contract number, customer, technologies, deliverables, outcomes, and named personnel. Avoid overclaiming prime performance on work where MAKHub was a sub. That overclaiming creates proposal risk the moment a CO runs a reference check.</p>
+</div>
+
+<!-- WIN THEMES -->
+<div class="section">
+  <div class="section-eyebrow">Win Themes</div>
+  <div class="section-title">Five Messages to Use Consistently</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">These themes should appear consistently across customer meetings, RFI responses, and proposals. They distinguish the joint team from both pure advisory firms and pure systems integrators.</p>
+
+  <div class="theme-grid">
+    <div class="theme-card">
+      <div class="theme-num">1</div>
+      <h4>Veteran outcomes, not technology adoption</h4>
+      <p>The team does not sell "AI" or "cloud." It sells faster answers, cleaner handoffs, better service consistency, lower sustainment burden, and measurable Veteran experience improvement. Every proposal leads with outcomes, not tools.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-num">2</div>
+      <h4>SDVOSB-led, enterprise-grade delivery</h4>
+      <p>MAKHub gives VA a legitimate SDVOSB prime path. Toffler gives VA confidence that the modernization will be governed, adopted, and scaled. This combination — SDVOSB prime with enterprise transformation discipline — is rare and genuinely differentiated.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-num">3</div>
+      <h4>VA-native technical credibility</h4>
+      <p>MAKHub's recent quals in Dynamics, Azure, VA integrations, VAEC/COMS, Salesforce/MuleSoft, and contact center modernization are front and center in every proposal. This is not claimed capability — it is delivered work, in VA environments, on VA programs.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-num">4</div>
+      <h4>Strategy-to-implementation</h4>
+      <p>Toffler shapes the "why, what, and how to scale." MAKHub builds and runs the "how it works." Every Toffler-led workshop must produce backlog, architecture, pilot plan, metrics, and acquisition-ready scope — not just a deck. Strategy that does not produce actionable scope within 30 days is wasted B&P.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-num">5</div>
+      <h4>Safe AI with human control</h4>
+      <p>Position AI as decision support, workflow acceleration, knowledge management, triage, routing, and analytics — not autonomous benefits adjudication. VA's AI governance environment requires this framing, and sophisticated program executives expect it. Responsible AI framing is a competitive differentiator, not a limitation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- OPPORTUNITY PIPELINE -->
+<div class="section">
+  <div class="section-eyebrow">Opportunity Pipeline</div>
+  <div class="section-title">Prioritized Pursuit Targets</div>
+  <div class="section-rule"></div>
+
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="opp-label near">Near-Term · Highest Priority</div>
+      <h4>VA TAP Modernization (Offer A)</h4>
+      <p>Active engagement with Christina Zais already underway. Toffler's workforce/transition expertise dramatically strengthens the pitch. Target: joint concept paper within 30 days, joint briefing to Zais within 60 days with TA executive in the room.</p>
+      <div class="vehicle">SDVOSB sole-source / set-aside · GSA MAS · VA IHT 2.0</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-label near">Near-Term · Highest Priority</div>
+      <h4>VA DTC Sustainment-to-Modernization (Offer B)</h4>
+      <p>ITSI transitioned to sustainment in August 2025. MAKHub is the incumbent sub. Sole-source justification is strong. Target: modernization assessment concept paper and CO meeting request within 45 days. First prime CPARS for MAKHub.</p>
+      <div class="vehicle">SDVOSB sole-source (≤$5M) · VA IHT 2.0</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-label near">Near-Term · Medium Priority</div>
+      <h4>VBA Benefits Integration Factory (Offer E)</h4>
+      <p>Build on Salesforce/MuleSoft work from VBA COE via Avilamb. Pitch an expansion targeting VBA data interoperability (HL7/FHIR connectivity). Toffler frames the business case for VBA leadership.</p>
+      <div class="vehicle">T4NG2 (via Avilamb) · SDVOSB set-aside</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-label mid">Mid-Term · Highest Strategic Value</div>
+      <h4>VA Contact Center Consolidation (Offer C)</h4>
+      <p>Late 2026–2027 anticipated solicitation via GSA MAS. MAKHub delivers CRM/AI/CCaaS integration; TA delivers operating model and change management. Begin pre-positioning at industry days now. Submit joint RFI response to establish team on program record.</p>
+      <div class="vehicle">GSA MAS (confirm Contact Center SIN) · T4NG2 · OASIS+</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-label mid">Mid-Term · Medium Priority</div>
+      <h4>VAEC Cloud Value Realization (Offer D)</h4>
+      <p>VA FY27 budget proposes $47.8M for Decision Intelligence and Automation. The differentiated angle is FinOps governance and AIOps — not generic cloud migration. Lead with governance and cost optimization, not task order labor.</p>
+      <div class="vehicle">COMS follow-on · GSA MAS (51812C) · OASIS+</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-label long">Long-Term · Expansion</div>
+      <h4>DoD Health IT / DHA Interoperability</h4>
+      <p>VA-earned health IT integration experience (HL7, FHIR, Dynamics, Azure) is directly applicable to DoD health. Toffler's defense advisory relationships provide the access. Identify vehicle entry point and develop a joint DoD health IT capability brief.</p>
+      <div class="vehicle">T4NG2 · DITCO vehicles · DHA BPA vehicles</div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK REGISTER -->
+<div class="section">
+  <div class="section-eyebrow">Risk Register</div>
+  <div class="section-title">Key Risks, Regulatory Anchors, and Mitigations</div>
+  <div class="section-rule"></div>
+
+  <div class="risk-row">
+    <div class="risk-icon hi">⚠</div>
+    <div>
+      <div class="risk-label">Pass-Through Appearance</div>
+      <div class="risk-reg">Regulatory basis: 13 CFR 125.6 (limitations on subcontracting); VAAR 819.7004 (VA SDVOSB workshare compliance)</div>
+      <div class="risk-mit">Mitigation: MAKHub must own program management, key technical roles, solution architecture, and meaningful delivery on every SDVOSB action. Toffler stays in advisory, governance, and transformation roles with a defensible workshare of 15–35%. If a CO or SBS asks "who is really doing the work," MAKHub must be the unambiguous answer. Never let Toffler's name appear first in proposal headers or cover pages on SDVOSB-set-aside submissions.</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon hi">⚠</div>
+    <div>
+      <div class="risk-label">GSA SIN / Contract Data Discrepancy</div>
+      <div class="risk-reg">Regulatory basis: GSA MAS contract compliance; CO verification against GSA eLibrary</div>
+      <div class="risk-mit">Mitigation: GSA eLibrary currently shows MAKHub's MAS SINs as 518210C, 54151S, and OLM — not a separate "Contact Center Automation" SIN. Before any customer-facing brief or proposal, audit the MAS contract against the eLibrary record. If a Contact Center SIN is needed, file a contract modification request immediately. Also verify UEI, CAGE, SAM registration currency, VETCERT status, labor categories, and GSA price list language. This is a one-week task that, if skipped, creates immediate credibility loss with any CO who pulls the eLibrary record.</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon hi">⚠</div>
+    <div>
+      <div class="risk-label">Organizational Conflict of Interest (OCI)</div>
+      <div class="risk-reg">Regulatory basis: FAR 9.5 (organizational conflicts of interest)</div>
+      <div class="risk-mit">Mitigation: TA's advisory work at VA senior leadership level could create OCI concerns if TA advises on requirements that the team then bids on. Establish a formal OCI firewall and review protocol before the first joint customer meeting. Consult legal counsel before each major pursuit. TA's advisory work and BD work must be clearly separated, documented, and disclosed to contracting officers proactively when relevant.</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon med">◆</div>
+    <div>
+      <div class="risk-label">MAKHub Prime Past Performance Is Thin</div>
+      <div class="risk-reg">Regulatory basis: FAR 15.305(a)(2) (past performance evaluation); CPARS requirements</div>
+      <div class="risk-mit">Mitigation: Do not overclaim prime performance on work where MAKHub was a sub under Avilamb. Use Avilamb letters of support and named-personnel experience to bridge the gap — but be precise about role, dates, contract number, and deliverables. The deliberate strategy is to build MAKHub prime CPARS through TAP and DTC actions first, before pursuing CCC and larger MAS orders that will face more scrutiny on past performance volume and relevance.</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon med">◆</div>
+    <div>
+      <div class="risk-label">Avilamb Relationship / Channel Conflict</div>
+      <div class="risk-reg">No specific regulatory basis — but customer relationship and past-performance risk</div>
+      <div class="risk-mit">Mitigation: Do not sideline Avilamb. Define Avilamb's role on each pursuit early and in writing. For VAEC/COMS and VBA COE, include Avilamb where its incumbent knowledge and references are essential to the win. For new AI/automation concepts like TAP, lead with MAKHub/Toffler and bring Avilamb in as needed. The customer-facing posture must be clear: MAKHub is the SDVOSB prime, Toffler is the transformation partner, Avilamb is a proven technical ally.</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon med">◆</div>
+    <div>
+      <div class="risk-label">CCC Market Is Crowded — Platform Credibility Risk</div>
+      <div class="risk-reg">No regulatory basis — competitive and proposal risk</div>
+      <div class="risk-mit">Mitigation: Do not compete head-on as a full CCaaS platform prime unless MAKHub has the Genesys-certified delivery credentials. Win the operating model, CRM/API integration, AI automation, analytics, and migration-governance lane. If Genesys platform delivery is required, identify a Genesys partner now and add them to the team before the solicitation drops. Honesty about platform scope wins trust with sophisticated VA buyers; overclaiming in an evaluation loses the award on technical acceptability.</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon med">◆</div>
+    <div>
+      <div class="risk-label">Toffler Over-Indexing on Strategy Without Deliverable Output</div>
+      <div class="risk-reg">No regulatory basis — proposal and execution risk</div>
+      <div class="risk-mit">Mitigation: Every Toffler-led workshop, assessment, or strategy engagement must produce a tangible artifact useful for the next step — backlog, architecture sketch, pilot plan, metrics framework, acquisition-ready scope. A workshop that produces only observations and recommendations is B&P waste. The standard is: does this output give MAKHub something to implement and give the CO something to fund?</div>
+    </div>
+  </div>
+  <div class="risk-row">
+    <div class="risk-icon lo">✓</div>
+    <div>
+      <div class="risk-label">Size Standard / Affiliation Risk on JV Structures</div>
+      <div class="risk-reg">Regulatory basis: 13 CFR 121.103 (affiliation); 13 CFR 125.8 (JV requirements); SBA Mentor-Protégé program</div>
+      <div class="risk-mit">Mitigation: Use teaming agreements rather than JV structures for all near-term SDVOSB set-aside work. SBA's Mentor-Protégé program permits JV on set-aside contracts for which the protégé qualifies — including SDVOSB — but the JV agreement, managing-venturer rules, workshare, and performance-of-work obligations must be correctly structured. Engage SBA counsel before any JV formation. This risk is low now because the recommendation is to avoid JVs for the first 18 months.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 90-DAY ACTION PLAN -->
+<div class="section">
+  <div class="section-eyebrow">90-Day Action Plan</div>
+  <div class="section-title">What Happens in the First Three Months</div>
+  <div class="section-rule"></div>
+  <div class="green-callout">
+    The goal of the first 90 days is one thing: convert MAKHub's last two years of subcontract quals into a MAKHub-prime, Toffler-supported VA pilot — preferably TAP or DTC — then use that win to pursue CCC, VAEC, VBA integration, and larger MAS/IHT/T4NG-access opportunities. Pick one near-term pilot and push for award. Do not start with CCC. CCC should be shaped, but it is too large and too competitive to be the first proof point.
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Action</th><th>Lead</th><th>Timeline</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Audit MAKHub contract data.</strong> Pull GSA eLibrary record for 47QTCA26D002F. Reconcile SINs, labor categories, UEI, CAGE, SAM registration, VETCERT status, and price list language against all existing capability statements. Fix discrepancies before any customer meeting.</td>
+        <td>MAKHub (contracts team)</td>
+        <td>Days 1–7</td>
+      </tr>
+      <tr>
+        <td><strong>Sign NDA and teaming agreement.</strong> Cover: customer ownership, opportunity registration, pursuit approval, pricing confidentiality, non-circumvention, workshare principles, Avilamb relationship rules, OCI protocol, and who speaks to which customer. Keep the agreement simple — a JV is not the right structure yet.</td>
+        <td>TA Legal + MAKHub Leadership</td>
+        <td>Days 1–15</td>
+      </tr>
+      <tr>
+        <td><strong>Joint internal briefing.</strong> MAKHub (Eran/Johnny) briefs the TA BD team on VA delivery history, Avilamb relationship structure, contract vehicles, and pipeline contacts. Establish deal rules and a shared pipeline tracker.</td>
+        <td>MAKHub (Eran/Johnny) + TA BD</td>
+        <td>Days 1–14</td>
+      </tr>
+      <tr>
+        <td><strong>Build three concept papers.</strong> Two pages each: (1) TAP Pathfinder, (2) DTC Sustainment-to-Modernization Accelerator, (3) CCC Operating Model + Automation Factory. Consistent structure: mission problem, why now, proposed pilot, architecture sketch, security/privacy, acquisition path, 90-day deliverables, success metrics.</td>
+        <td>TA (narrative) + MAKHub (technical) — co-authored</td>
+        <td>Days 15–30</td>
+      </tr>
+      <tr>
+        <td><strong>Joint briefing to Christina Zais (TAP).</strong> MAKHub owns the relationship; TA executive attends to elevate the conversation. Enter with a specific pilot design and concept paper — not a capabilities deck. Goal: validate one fundable pilot scope.</td>
+        <td>MAKHub (relationship owner) + TA (executive convener)</td>
+        <td>Days 30–60</td>
+      </tr>
+      <tr>
+        <td><strong>DTC sole-source concept.</strong> Draft sole-source justification narrative for ITSI/DTC follow-on modernization assessment. Request meeting with VA DTC CO and program owner. Keep base scope under $5M including options.</td>
+        <td>MAKHub (incumbent knowledge) + TA (business case)</td>
+        <td>Days 15–45</td>
+      </tr>
+      <tr>
+        <td><strong>Develop joint capability statement.</strong> One-page version for VA SDVOSB market. Toffler writes the narrative; MAKHub supplies the technical facts. Both logos. Confirm all factual claims against the audited contract record before publication.</td>
+        <td>TA (narrative) + MAKHub (vehicle/technical facts)</td>
+        <td>Days 30–60</td>
+      </tr>
+      <tr>
+        <td><strong>CCC pre-positioning.</strong> Register for VA industry days related to CCC. Submit joint RFI response to establish the team on the CCC program record. Begin tracking GSA MAS order competition signals and identify whether Contact Center SIN modification is needed before solicitation drops.</td>
+        <td>Both firms — co-authored response</td>
+        <td>Days 45–90</td>
+      </tr>
+      <tr>
+        <td><strong>Convert to one funded action.</strong> By day 90, one near-term pilot (TAP or DTC) should be moving toward award. This produces the first MAKHub prime CPARS, the first reusable architecture, and the first referenceable VA outcome to support larger pursuits.</td>
+        <td>MAKHub prime + TA sub</td>
+        <td>Days 60–90</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CLOSING -->
+<div class="section" style="padding-bottom: 56px;">
+  <div class="section-eyebrow">Bottom Line</div>
+  <div class="section-title">The Strategic Bet</div>
+  <div class="section-rule"></div>
+  <p class="section-lead">
+    VA needs SDVOSB-accessible modernization teams that can move beyond PowerPoint into secure, integrated delivery — but most small firms need help shaping, governing, and scaling that work. MAKHub supplies the VA technical quals and SDVOSB channel. Toffler supplies the executive transformation credibility and capture discipline.
+  </p>
+  <p class="section-lead">
+    The partnership only works if MAKHub is genuinely in the prime seat — owning program management, delivery, and the customer relationship at the program office level. Toffler's role is to make MAKHub a more formidable prime, not to front-run MAKHub in the market. That discipline, maintained consistently, is what prevents the pass-through perception that would undermine the SDVOSB compliance picture and damage both firms' credibility.
+  </p>
+  <p class="section-lead">
+    Get the contract data audit done this week. Sign the teaming agreement within two weeks. Have the TAP concept paper in Zais's hands within thirty days. Everything else follows from those three actions.
+  </p>
+</div>
+
+</div><!-- end .page -->
+
+<div class="doc-footer">
+  <span>Toffler Associates × MAKHub Solutions — Partnership Strategy v2.0 | Privileged & Confidential</span>
+  <span>June 2026 | Revised Draft</span>
+</div>
+
+</body>
+</html>
